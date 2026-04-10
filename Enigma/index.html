@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma I Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 返回菜单按钮 -->
+    <a href="../index.html" class="back-menu-btn">
+        <span class="cn-text">返回菜单</span>
+        <span class="foreign-text">Back to Menu</span>
+    </a>
+
+    <!-- 阵营切换按钮 -->
+    <a href="../Bombe/index.html" class="switch-camp-btn">
+        <span class="cn-text">前往图灵炸弹机 (破解)</span>
+        <span class="foreign-text">Zur Turing-Bombe (Entschlüsselung)</span>
+    </a>
+
+    <!-- 希特勒背景照片与相框 -->
+    <div class="hitler-background">
+        <div class="picture-frame">
+            <img src="images/hitler.png" alt="A. Hitler">
+            <div class="name-plate">A. Hitler</div>
+        </div>
+    </div>
+
+    <div class="machine-container">
+        <h1 class="title">ENIGMA</h1>
+        
+        <!-- 转子设置区域 -->
+        <div class="rotors-section">
+            <!-- 反射器 -->
+            <div class="reflector-box">
+                <label>Umkehrwalze (UKW)</label>
+                <select id="reflector-type">
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                </select>
+            </div>
+            
+            <!-- 左转子 -->
+            <div class="rotor-box">
+                <label>Linke Walze</label>
+                <select id="rotor-l-type">
+                    <option value="I">I</option>
+                    <option value="II">II</option>
+                    <option value="III">III</option>
+                    <option value="IV">IV</option>
+                    <option value="V">V</option>
+                </select>
+                <div class="rotor-window">
+                    <button class="rotor-btn up" onclick="stepRotor('l', 1)">&#9650;</button>
+                    <div id="rotor-l-pos" class="rotor-char">A</div>
+                    <button class="rotor-btn down" onclick="stepRotor('l', -1)">&#9660;</button>
+                </div>
+                <div class="rotor-ring-setting">
+                    <label>Ringstellung</label>
+                    <input type="number" id="rotor-l-ring" min="1" max="26" value="1">
+                </div>
+            </div>
+
+            <!-- 中转子 -->
+            <div class="rotor-box">
+                <label>Mittlere Walze</label>
+                <select id="rotor-m-type">
+                    <option value="I">I</option>
+                    <option value="II" selected>II</option>
+                    <option value="III">III</option>
+                    <option value="IV">IV</option>
+                    <option value="V">V</option>
+                </select>
+                <div class="rotor-window">
+                    <button class="rotor-btn up" onclick="stepRotor('m', 1)">&#9650;</button>
+                    <div id="rotor-m-pos" class="rotor-char">A</div>
+                    <button class="rotor-btn down" onclick="stepRotor('m', -1)">&#9660;</button>
+                </div>
+                <div class="rotor-ring-setting">
+                    <label>Ringstellung</label>
+                    <input type="number" id="rotor-m-ring" min="1" max="26" value="1">
+                </div>
+            </div>
+
+            <!-- 右转子 -->
+            <div class="rotor-box">
+                <label>Rechte Walze</label>
+                <select id="rotor-r-type">
+                    <option value="I">I</option>
+                    <option value="II">II</option>
+                    <option value="III" selected>III</option>
+                    <option value="IV">IV</option>
+                    <option value="V">V</option>
+                </select>
+                <div class="rotor-window">
+                    <button class="rotor-btn up" onclick="stepRotor('r', 1)">&#9650;</button>
+                    <div id="rotor-r-pos" class="rotor-char">A</div>
+                    <button class="rotor-btn down" onclick="stepRotor('r', -1)">&#9660;</button>
+                </div>
+                <div class="rotor-ring-setting">
+                    <label>Ringstellung</label>
+                    <input type="number" id="rotor-r-ring" min="1" max="26" value="1">
+                </div>
+            </div>
+        </div>
+
+        <!-- 灯板区域 -->
+        <div class="lampboard" id="lampboard">
+            <!-- 动态生成灯 -->
+        </div>
+
+        <!-- 键盘区域 -->
+        <div class="keyboard" id="keyboard">
+            <!-- 动态生成按键 -->
+        </div>
+
+        <!-- 插线板区域 -->
+        <div class="plugboard-section">
+            <h3>Steckerbrett</h3>
+            <p>Buchstabenpaare eingeben, durch Leerzeichen getrennt (z.B. AB CD EF)</p>
+            <input type="text" id="plugboard-input" placeholder="AB CD EF..." autocomplete="off">
+            <p id="plugboard-error" class="error"></p>
+        </div>
+        
+        <!-- 文本记录区域 -->
+        <div class="text-log">
+            <div class="log-box">
+                <label>Eingabe</label>
+                <textarea id="input-text" readonly></textarea>
+            </div>
+            <div class="log-box">
+                <label>Ausgabe</label>
+                <textarea id="output-text" readonly></textarea>
+            </div>
+            <button onclick="clearText()">Aufzeichnung löschen</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    
+    <div class="footer-credit">Made by 炘灏墨麒麟</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码战：恩尼格玛与图灵炸弹机</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景叠加层 -->
+    <div class="bg-overlay"></div>
+
+    <div class="main-container">
+        <h1 class="main-title">二战密码战</h1>
+        <p class="sub-title">WWII CRYPTOGRAPHY WAR</p>
+
+        <div class="cards-container">
+            <!-- 恩尼格玛卡片 -->
+            <div class="machine-card enigma-card">
+                <div class="card-logo enigma-logo"></div>
+                <h2>恩尼格玛密码机</h2>
+                <p>德军通信加密的核心，被认为是不可破译的奇迹。</p>
+                <div class="btn-group">
+                    <a href="Enigma/index.html" class="action-btn start-btn">启动恩尼格玛</a>
+                    <button class="action-btn info-btn" onclick="openModal('enigma-modal')">使用方法与案例</button>
+                </div>
+            </div>
+
+            <!-- 图灵炸弹机卡片 -->
+            <div class="machine-card bombe-card">
+                <div class="card-logo bombe-logo"></div>
+                <h2>图灵炸弹机</h2>
+                <p>阿兰·图灵设计的破译机器，改变了二战的进程。</p>
+                <div class="btn-group">
+                    <a href="Bombe/index.html" class="action-btn start-btn">启动图灵炸弹机</a>
+                    <button class="action-btn info-btn" onclick="openModal('bombe-modal')">使用方法与案例</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 恩尼格玛 模态框 -->
+    <div id="enigma-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('enigma-modal')">&times;</span>
+            <h2>恩尼格玛密码机：使用方法与案例</h2>
+            <div class="modal-body">
+                <h3>📜 基本原理</h3>
+                <p>恩尼格玛机通过转子、反射器和插线板的组合，将输入的明文字母替换成另一个字母。每次按键后，转子都会转动，改变加密路径，因此即使输入相同的字母，输出的密文也会不同。</p>
+                
+                <h3>⚙️ 使用步骤</h3>
+                <ol>
+                    <li><strong>设置转子 (Walzen):</strong> 选择左、中、右转子的类型 (I~V)，并设置初始位置。</li>
+                    <li><strong>设置插线板 (Steckerbrett):</strong> 输入互换的字母对（如 <code>AB CD</code>），增加破解难度。</li>
+                    <li><strong>输入明文 (Eingabe):</strong> 在键盘上输入你想加密的信息，发亮的灯即为密文。</li>
+                </ol>
+
+                <h3>💡 演示案例</h3>
+                <div class="example-box">
+                    <p><strong>初始设置：</strong>左(I) 中(II) 右(III)，起始位置均为 A。插线板为空。</p>
+                    <p><strong>输入明文：</strong>HELLO</p>
+                    <p><strong>输出密文：</strong>ILBDA</p>
+                    <p><em>注意：由于转子转动，如果你再输入一次 HELLO，密文将不再是 ILBDA！若要解密，必须将转子恢复到起始位置 A-A-A，然后输入 ILBDA，灯板将显示 HELLO。</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图灵炸弹机 模态框 -->
+    <div id="bombe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('bombe-modal')">&times;</span>
+            <h2>图灵炸弹机：使用方法与案例</h2>
+            <div class="modal-body">
+                <h3>📜 基本原理</h3>
+                <p>炸弹机通过利用德军电报中常见的“已知明文”（Crib，如天气预报或致敬语），结合拦截到的密文，通过多个模拟恩尼格玛机的转鼓高速穷举，寻找可能的转子初始位置。</p>
+                
+                <h3>⚙️ 使用步骤</h3>
+                <ol>
+                    <li><strong>获取密文 (Ciphertext):</strong> 输入你截获的一段恩尼格玛密文。</li>
+                    <li><strong>猜测明文 (Crib):</strong> 根据经验猜测这段密文对应的明文内容。</li>
+                    <li><strong>启动破解:</strong> 点击 START CRACKING，机器将高速运转，尝试找出正确的转子排列。</li>
+                </ol>
+
+                <h3>💡 演示案例</h3>
+                <div class="example-box">
+                    <p><strong>背景：</strong>我们截获了一段密文，并猜测它可能是问候语 "HELLO"。</p>
+                    <p><strong>输入密文：</strong>ILBDA</p>
+                    <p><strong>猜测明文 (Crib)：</strong>HELLO</p>
+                    <p><strong>执行破解：</strong>点击开始，炸弹机将穷举所有可能，最终可能停在：<strong>A A A</strong>，这正是恩尼格玛机加密时的初始位置！</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-credit">Made by 炘灏墨麒麟</div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

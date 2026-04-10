@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turing Bombe Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 返回菜单按钮 -->
+    <a href="../index.html" class="back-menu-btn">
+        <span class="cn-text">返回菜单</span>
+        <span class="foreign-text">Back to Menu</span>
+    </a>
+
+    <!-- 阵营切换按钮 -->
+    <a href="../Enigma/index.html" class="switch-camp-btn">
+        <span class="cn-text">前往恩尼格玛机 (加密)</span>
+        <span class="foreign-text">To Enigma Machine (Encryption)</span>
+    </a>
+
+    <!-- 图灵背景照片与相框 -->
+    <div class="turing-background">
+        <div class="picture-frame">
+            <img src="images/Turing.jpg" alt="Alan Turing">
+            <div class="name-plate">A. M. Turing</div>
+        </div>
+    </div>
+
+    <!-- 机器主体 -->
+    <div class="bombe-container">
+        <h1 class="title">TURING BOMBE</h1>
+        <p class="subtitle">Bletchley Park Codebreaker</p>
+
+        <div class="control-panel">
+            <div class="input-section">
+                <h3>Crib & Ciphertext Input</h3>
+                <div class="input-group">
+                    <label>Ciphertext (密文):</label>
+                    <input type="text" id="cipher-input" value="ILBDA" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Crib (已知明文):</label>
+                    <input type="text" id="crib-input" value="HELLO" autocomplete="off">
+                </div>
+                <button class="crack-btn" onclick="startCracking()">START CRACKING</button>
+                <button class="stop-btn" onclick="stopCracking()" style="display:none;">STOP</button>
+            </div>
+
+            <div class="status-section">
+                <h3>Status</h3>
+                <div id="status-display" class="status-box">READY</div>
+                <div id="result-display" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- 转鼓矩阵 (Drums) -->
+        <div class="drums-matrix" id="drums-matrix">
+            <!-- 动态生成 3x3 的鼓列，代表测试的多个Enigma模拟器 -->
+        </div>
+    </div>
+    
+    <script src="../Enigma/script.js"></script> <!-- 引入 Enigma 的核心逻辑，用于破解测试 -->
+    <script src="bombe.js"></script>
+    
+    <div class="footer-credit">Made by 炘灏墨麒麟</div>
+</body>
+</html>
